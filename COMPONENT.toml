@@ -1,0 +1,6 @@
+[component]
+name = "SigmaOS-librewolf"
+description = "LibreWolf hardened Firefox profile manager and policy auditor in Rust"
+category = "browser"
+license = "GPL-3.0-or-later"
+language = "rust"
