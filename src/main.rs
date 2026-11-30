@@ -13,7 +13,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -53,8 +55,13 @@ fn usage() -> ! {
     exit(2);
 }
 
-fn find<'a>(profiles: &'a mut [LibreWolfProfile], name: &str) -> Result<&'a mut LibreWolfProfile, String> {
-    profiles.iter_mut().find(|p| p.name == name)
+fn find<'a>(
+    profiles: &'a mut [LibreWolfProfile],
+    name: &str,
+) -> Result<&'a mut LibreWolfProfile, String> {
+    profiles
+        .iter_mut()
+        .find(|p| p.name == name)
         .ok_or_else(|| format!("profile '{name}' not found"))
 }
 
@@ -68,9 +75,15 @@ fn main() {
         match args[0].as_str() {
             "list" => {
                 for p in &profiles {
-                    println!("{} [{}] rfp={} webgl_off={} ipv6_off={} clear_on_exit={}",
-                        p.name, format!("{:?}", p.hardening), p.resist_fingerprinting,
-                        p.webgl_disabled, p.ipv6_disabled, p.clear_cookies_on_exit);
+                    println!(
+                        "{} [{}] rfp={} webgl_off={} ipv6_off={} clear_on_exit={}",
+                        p.name,
+                        format!("{:?}", p.hardening),
+                        p.resist_fingerprinting,
+                        p.webgl_disabled,
+                        p.ipv6_disabled,
+                        p.clear_cookies_on_exit
+                    );
                 }
                 if profiles.is_empty() {
                     println!("(no profiles)");
@@ -100,7 +113,9 @@ fn main() {
                 if args.len() != 2 {
                     return Err("usage: sigmaos-librewolf render <name>".into());
                 }
-                let p = profiles.iter().find(|p| p.name == args[1])
+                let p = profiles
+                    .iter()
+                    .find(|p| p.name == args[1])
                     .ok_or_else(|| format!("profile '{}' not found", args[1]))?;
                 print!("{}", p.render_overrides_cfg());
             }
@@ -108,7 +123,9 @@ fn main() {
                 if args.len() != 2 {
                     return Err("usage: sigmaos-librewolf audit <name>".into());
                 }
-                let p = profiles.iter().find(|p| p.name == args[1])
+                let p = profiles
+                    .iter()
+                    .find(|p| p.name == args[1])
                     .ok_or_else(|| format!("profile '{}' not found", args[1]))?;
                 let warnings = p.audit_warnings();
                 if warnings.is_empty() {

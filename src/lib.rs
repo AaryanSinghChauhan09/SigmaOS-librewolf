@@ -50,7 +50,10 @@ pub struct LibreWolfProfile {
 }
 
 impl LibreWolfProfile {
-    pub fn from_level(name: impl Into<String>, level: HardeningLevel) -> Result<Self, LibreWolfError> {
+    pub fn from_level(
+        name: impl Into<String>,
+        level: HardeningLevel,
+    ) -> Result<Self, LibreWolfError> {
         let name = name.into();
         if name.trim().is_empty() {
             return Err(LibreWolfError::EmptyProfileName);
@@ -71,7 +74,11 @@ impl LibreWolfProfile {
         })
     }
 
-    pub fn add_override(&mut self, key: impl Into<String>, value: impl Into<String>) -> Result<(), LibreWolfError> {
+    pub fn add_override(
+        &mut self,
+        key: impl Into<String>,
+        value: impl Into<String>,
+    ) -> Result<(), LibreWolfError> {
         let key = key.into();
         if key.trim().is_empty() || key.contains('"') {
             return Err(LibreWolfError::InvalidOverrideKey(key));
@@ -187,16 +194,31 @@ mod tests {
         let result = HardeningLevel::from_str_name("extreme");
 
         // Assert
-        assert_eq!(result, Err(LibreWolfError::UnknownHardeningLevel("extreme".to_string())));
+        assert_eq!(
+            result,
+            Err(LibreWolfError::UnknownHardeningLevel("extreme".to_string()))
+        );
     }
 
     #[test]
     fn test_hardening_level_from_str() {
         // Arrange / Act / Assert
-        assert_eq!(HardeningLevel::from_str_name("standard"), Ok(HardeningLevel::Standard));
-        assert_eq!(HardeningLevel::from_str_name("strict"), Ok(HardeningLevel::Strict));
-        assert_eq!(HardeningLevel::from_str_name("paranoid"), Ok(HardeningLevel::Paranoid));
-        assert_eq!(HardeningLevel::from_str_name("STANDARD"), Ok(HardeningLevel::Standard));
+        assert_eq!(
+            HardeningLevel::from_str_name("standard"),
+            Ok(HardeningLevel::Standard)
+        );
+        assert_eq!(
+            HardeningLevel::from_str_name("strict"),
+            Ok(HardeningLevel::Strict)
+        );
+        assert_eq!(
+            HardeningLevel::from_str_name("paranoid"),
+            Ok(HardeningLevel::Paranoid)
+        );
+        assert_eq!(
+            HardeningLevel::from_str_name("STANDARD"),
+            Ok(HardeningLevel::Standard)
+        );
     }
 
     #[test]
@@ -257,6 +279,9 @@ mod tests {
         let result = prof.add_override("  ", "value");
 
         // Assert
-        assert_eq!(result, Err(LibreWolfError::InvalidOverrideKey("  ".to_string())));
+        assert_eq!(
+            result,
+            Err(LibreWolfError::InvalidOverrideKey("  ".to_string()))
+        );
     }
 }
