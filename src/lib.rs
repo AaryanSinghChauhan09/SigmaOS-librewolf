@@ -171,4 +171,92 @@ mod tests {
             Err(LibreWolfError::InvalidOverrideKey("bad\"key".to_string()))
         );
     }
+
+    #[test]
+    fn test_empty_profile_name_rejected() {
+        // Arrange / Act
+        let result = LibreWolfProfile::from_level("  ", HardeningLevel::Standard);
+
+        // Assert
+        assert_eq!(result, Err(LibreWolfError::EmptyProfileName));
+    }
+
+    #[test]
+    fn test_unknown_hardening_level() {
+        // Arrange / Act
+        let result = HardeningLevel::from_str_name("extreme");
+
+        // Assert
+        assert_eq!(result, Err(LibreWolfError::UnknownHardeningLevel("extreme".to_string())));
+    }
+
+    #[test]
+    fn test_hardening_level_from_str() {
+        // Arrange / Act / Assert
+        assert_eq!(HardeningLevel::from_str_name("standard"), Ok(HardeningLevel::Standard));
+        assert_eq!(HardeningLevel::from_str_name("strict"), Ok(HardeningLevel::Strict));
+        assert_eq!(HardeningLevel::from_str_name("paranoid"), Ok(HardeningLevel::Paranoid));
+        assert_eq!(HardeningLevel::from_str_name("STANDARD"), Ok(HardeningLevel::Standard));
+    }
+
+    #[test]
+    fn test_standard_profile_defaults() {
+        // Arrange / Act
+        let prof = LibreWolfProfile::from_level("standard", HardeningLevel::Standard).unwrap();
+
+        // Assert
+        assert!(prof.resist_fingerprinting);
+        assert!(!prof.webgl_disabled);
+        assert!(!prof.ipv6_disabled);
+        assert!(!prof.clear_cookies_on_exit);
+    }
+
+    #[test]
+    fn test_paranoid_profile_defaults() {
+        // Arrange / Act
+        let prof = LibreWolfProfile::from_level("paranoid", HardeningLevel::Paranoid).unwrap();
+
+        // Assert
+        assert!(prof.resist_fingerprinting);
+        assert!(prof.webgl_disabled);
+        assert!(prof.ipv6_disabled);
+        assert!(prof.clear_cookies_on_exit);
+    }
+
+    #[test]
+    fn test_audit_no_warnings_for_paranoid() {
+        // Arrange
+        let prof = LibreWolfProfile::from_level("paranoid", HardeningLevel::Paranoid).unwrap();
+
+        // Act
+        let warnings = prof.audit_warnings();
+
+        // Assert
+        assert!(warnings.is_empty());
+    }
+
+    #[test]
+    fn test_custom_override_rendering() {
+        // Arrange
+        let mut prof = LibreWolfProfile::from_level("custom", HardeningLevel::Standard).unwrap();
+        prof.add_override("custom.pref", "value").unwrap();
+
+        // Act
+        let cfg = prof.render_overrides_cfg();
+
+        // Assert
+        assert!(cfg.contains("defaultPref(\"custom.pref\", value);"));
+    }
+
+    #[test]
+    fn test_empty_override_key_rejected() {
+        // Arrange
+        let mut prof = LibreWolfProfile::from_level("test", HardeningLevel::Standard).unwrap();
+
+        // Act
+        let result = prof.add_override("  ", "value");
+
+        // Assert
+        assert_eq!(result, Err(LibreWolfError::InvalidOverrideKey("  ".to_string())));
+    }
 }
