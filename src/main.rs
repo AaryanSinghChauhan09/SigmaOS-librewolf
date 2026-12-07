@@ -76,9 +76,9 @@ fn main() {
             "list" => {
                 for p in &profiles {
                     println!(
-                        "{} [{}] rfp={} webgl_off={} ipv6_off={} clear_on_exit={}",
+                        "{} [{:?}] rfp={} webgl_off={} ipv6_off={} clear_on_exit={}",
                         p.name,
-                        format!("{:?}", p.hardening),
+                        p.hardening,
                         p.resist_fingerprinting,
                         p.webgl_disabled,
                         p.ipv6_disabled,
