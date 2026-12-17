@@ -16,3 +16,7 @@ LibreWolf hardened profile manager for generating privacy overrides and auditing
 
 ## Testing
 Run: cargo test
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-librewolf-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
