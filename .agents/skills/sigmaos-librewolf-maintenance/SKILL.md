@@ -1,6 +1,6 @@
 ---
 name: sigmaos-librewolf-maintenance
-description: Maintain SigmaOS-librewolf (system): LibreWolf hardened Firefox profile manager and policy auditor in Rust
+description: "Maintain SigmaOS-librewolf (system): LibreWolf hardened Firefox profile manager and policy auditor in Rust"
 ---
 
 # SigmaOS-librewolf Maintenance & Parity Skill
