@@ -6,7 +6,7 @@ LibreWolf hardened Firefox profile manager and policy auditor in Rust
 
 SigmaOS-librewolf is a SigmaOS component. **Language:** rust · **Category:** browser
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-librewolf`
 
 **Depends on:** (none)
 
