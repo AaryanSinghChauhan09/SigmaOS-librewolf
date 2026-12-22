@@ -3,7 +3,7 @@ name = "sigmaos-librewolf"
 version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Project"]
-description = "LibreWolf hardened Firefox profile manager in Rust"
+description = "LibreWolf hardened Firefox profile manager and policy auditor in Rust"
 license = "GPL-3.0-or-later"
 readme = "README.md"
 
